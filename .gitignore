@@ -1,0 +1,81 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+develop-eggs/
+wheels/
+*.manifest
+*.spec
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+/media/
+/staticfiles/
+
+# Collected static files (only collected output, not source static/)
+# プロジェクト直下の static/ はソース管理対象
+# collectstatic で生成される staticfiles/ は除外
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Test / Coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+
+# mypy / ruff cache
+.mypy_cache/
+.ruff_cache/
+.dmypy.json
+dmypy.json
+
+# Docker
+# postgres_data は名前付きボリュームなのでホストに出ない想定
+
+# Playwright (MCP の確認用アーティファクト)
+.playwright-mcp/
+playwright-report/
+test-results/
+*-pc-*.png
+*-mobile-*.png
+create-mobile-*.png
+todos-pc-*.png
+todos-mobile-*.png
+
+# ローカルメモ・ドキュメント類（Claude Code 用）
+.claude/
+.claudeignore
+docs/

@@ -1,0 +1,43 @@
+[project]
+name = "tasklite"
+version = "0.1.0"
+description = "Django TODO app learning sandbox"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "DJ", "SIM", "RUF"]
+# RUF001/002/003 は日本語の全角記号を毎回警告するため、日本語 docstring/コメントを使う本プロジェクトではノイズになる
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/migrations/*.py" = ["E501", "RUF012"]
+"**/settings/*.py" = ["F405", "F403"]
+# Django モデルの Meta クラスの ordering/indexes はリテラルリストで書くのが標準
+"**/models.py" = ["RUF012"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["mypy_django_plugin.main"]
+strict_optional = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+exclude = ["migrations/"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings.development"
+
+[tool.coverage.run]
+source = ["apps"]
+branch = false
+omit = [
+    "*/migrations/*",
+    "*/tests/*",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

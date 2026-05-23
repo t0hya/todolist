@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}TODO 一覧 | tasklite{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/todos.css' %}">
+{% endblock %}
+
+{% block content %}
+  <h1>TODO 一覧</h1>
+
+  <p class="todo-toolbar">
+    <a class="todo-toolbar__create" href="{% url 'todos:create' %}">新規作成</a>
+  </p>
+
+  {% if todos %}
+    <ul id="todo-list" class="todo-list">
+      {% for todo in todos %}
+        <li class="todo-item{% if todo.is_done %} todo-item--done{% endif %}">
+          <label class="todo-item__main">
+            <input
+              type="checkbox"
+              class="js-toggle-done"
+              data-url="{% url 'todos:toggle' todo.pk %}"
+              {% if todo.is_done %}checked{% endif %}
+            >
+            <span class="todo-item__title">{{ todo.title }}</span>
+          </label>
+          <span class="todo-item__actions">
+            <a href="{% url 'todos:update' todo.pk %}">編集</a>
+            <a href="{% url 'todos:delete' todo.pk %}">削除</a>
+          </span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="todo-empty">TODO はまだありません。</p>
+  {% endif %}
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/todos.js' %}"></script>
+{% endblock %}

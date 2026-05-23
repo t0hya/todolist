@@ -1,0 +1,195 @@
+/* ---------- 一覧ヘッダ ---------- */
+.todo-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--space-md);
+}
+
+.todo-toolbar__create {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target-min);
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-primary);
+  color: #fff;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.todo-toolbar__create:hover,
+.todo-toolbar__create:focus {
+  background-color: var(--color-primary-hover);
+}
+
+/* ---------- 一覧 ---------- */
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.todo-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.todo-item__main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--tap-target-min);
+  cursor: pointer;
+}
+
+.todo-item__main input[type="checkbox"] {
+  /* タップ領域 44x44px 以上 */
+  width: 24px;
+  height: 24px;
+  margin: 10px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.todo-item__title {
+  flex: 1;
+  word-break: break-word;
+}
+
+.todo-item--done .todo-item__title {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.todo-item__actions {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: flex-end;
+}
+
+.todo-item__actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target-min);
+  min-width: var(--tap-target-min);
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+}
+
+.todo-item__actions a:hover,
+.todo-item__actions a:focus {
+  background-color: var(--color-bg);
+}
+
+.todo-empty {
+  text-align: center;
+  color: var(--color-text-muted);
+  padding: var(--space-xl) 0;
+}
+
+/* ---------- フォーム（create / update） ---------- */
+.todo-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-width: 640px;
+}
+
+.todo-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+}
+
+.todo-form__field label {
+  font-weight: bold;
+}
+
+.todo-form__checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--tap-target-min);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.todo-form__checkbox-label input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+}
+
+.todo-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.todo-form__cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target-min);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.todo-form__cancel:hover,
+.todo-form__cancel:focus {
+  background-color: var(--color-bg);
+}
+
+/* ---------- 削除確認 ---------- */
+.todo-delete-target {
+  padding: var(--space-md);
+  background-color: var(--color-bg);
+  border-left: 4px solid var(--color-danger);
+  border-radius: var(--radius-sm);
+}
+
+.todo-delete-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  align-items: center;
+}
+
+.todo-delete-form button {
+  background-color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.todo-delete-form button:hover,
+.todo-delete-form button:focus {
+  background-color: var(--color-danger-hover);
+  border-color: var(--color-danger-hover);
+}
+
+/* ---------- ブレークポイント ---------- */
+@media (min-width: 768px) {
+  .todo-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .todo-item__main {
+    flex: 1;
+  }
+}

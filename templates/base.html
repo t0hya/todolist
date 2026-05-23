@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}tasklite{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <p class="site-header__brand">
+        <a href="{% url 'todos:list' %}">tasklite</a>
+      </p>
+      {% if user.is_authenticated %}
+        <div class="site-header__user">
+          <span class="site-header__username">ログイン中: {{ user.username }}</span>
+          <form method="post" action="{% url 'accounts:logout' %}" class="site-header__logout">
+            {% csrf_token %}
+            <button type="submit">ログアウト</button>
+          </form>
+        </div>
+      {% endif %}
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <script src="{% static 'js/vendor/jquery-3.7.1.min.js' %}"></script>
+  <script src="{% static 'js/base.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

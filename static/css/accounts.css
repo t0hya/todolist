@@ -1,0 +1,41 @@
+/* 認証画面（login / signup）共通 */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.auth-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+}
+
+.auth-form__field label {
+  font-weight: bold;
+}
+
+.auth-form__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.auth-form__actions button {
+  width: 100%;
+}
+
+.auth-form__footer {
+  margin-top: var(--space-lg);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .auth-form__actions button {
+    width: auto;
+    min-width: 160px;
+  }
+}

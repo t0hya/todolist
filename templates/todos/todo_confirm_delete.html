@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}TODO 削除 | tasklite{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/todos.css' %}">
+{% endblock %}
+
+{% block content %}
+  <h1>TODO の削除</h1>
+
+  <p>以下の TODO を削除します。よろしいですか？</p>
+  <p class="todo-delete-target"><strong>{{ object.title }}</strong></p>
+
+  <form method="post" class="todo-delete-form">
+    {% csrf_token %}
+    <button type="submit">削除する</button>
+    <a class="todo-form__cancel" href="{% url 'todos:list' %}">キャンセル</a>
+  </form>
+{% endblock %}
