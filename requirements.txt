@@ -2,6 +2,10 @@ Django>=5.0,<5.2
 psycopg[binary]>=3.1
 django-environ>=0.11
 
+# Passkey / WebAuthn (Phase 8)
+# django-otp / py_webauthn / cbor2 等は依存として自動で入る
+django-otp-webauthn==0.8.0
+
 # Test / Lint / Type check (Phase 7)
 factory-boy>=3.3
 coverage>=7.0

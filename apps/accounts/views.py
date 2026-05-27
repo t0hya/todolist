@@ -15,5 +15,11 @@ class SignupView(CreateView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
-        login(self.request, self.object)
+        # 複数の認証バックエンドを設定しているため、明示的にパスワード認証側を指定する
+        # （WebAuthn バックエンド併設後は backend 引数が必須になる）。
+        login(
+            self.request,
+            self.object,
+            backend="django.contrib.auth.backends.ModelBackend",
+        )
         return response
