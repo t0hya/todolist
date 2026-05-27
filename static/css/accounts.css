@@ -97,3 +97,29 @@
     justify-content: space-between;
   }
 }
+
+/* ログイン画面のパスキーログイン（パスワード認証と並走） */
+.passkey-login {
+  max-width: 420px;
+  margin: var(--space-lg) auto 0;
+}
+
+.passkey-login__divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.passkey-login__divider::before,
+.passkey-login__divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--color-border);
+}
+
+.passkey-verification-button {
+  width: 100%;
+  min-height: var(--tap-target-min);
+}

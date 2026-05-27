@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
+{% load otp_webauthn %}
 
 {% block title %}ログイン | tasklite{% endblock %}
 
@@ -51,8 +52,28 @@
     </p>
   </form>
 
+  {# パスキーログイン（パスワード認証と並走）。id はライブラリ JS が参照する固定値 #}
+  <div class="passkey-login">
+    <p class="passkey-login__divider"><span>または</span></p>
+    <span id="passkey-verification-placeholder"></span>
+    <template id="passkey-verification-available-template">
+      <button type="button" id="passkey-verification-button" class="passkey-verification-button">
+        パスキーでログイン
+      </button>
+      <div id="passkey-verification-status-message" class="passkey-status"></div>
+    </template>
+    <template id="passkey-verification-unavailable-template">
+      <p class="passkey-unavailable">お使いのブラウザはパスキーに対応していません。</p>
+    </template>
+  </div>
+
   <p class="auth-form__footer">
     アカウントをお持ちでない方は
     <a href="{% url 'accounts:signup' %}">サインアップ</a>
   </p>
+{% endblock %}
+
+{% block extra_js %}
+  {# ceremony 本体はこの中の同梱 JS が担当。username 入力に autofill/conditional UI を紐付ける #}
+  {% render_otp_webauthn_auth_scripts username_field_selector="input[name='username']" %}
 {% endblock %}
