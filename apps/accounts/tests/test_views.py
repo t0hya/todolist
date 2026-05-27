@@ -74,3 +74,25 @@ class TestLogoutView(TestCase):
 
         self.assertRedirects(response, reverse("accounts:login"))
         self.assertIsNone(self.client.session.get("_auth_user_id"))
+
+
+class TestPasskeyView(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.url = reverse("accounts:passkey")
+        cls.user = UserFactory(username="alice")
+
+    def test_requires_login(self):
+        response = self.client.get(self.url)
+
+        self.assertRedirects(response, f"{reverse('accounts:login')}?next={self.url}")
+
+    def test_renders_registration_widget_for_logged_in_user(self):
+        self.client.force_login(self.user)
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 200)
+        # ライブラリ JS が参照する固定 id とブートストラップ用 config が出力される
+        self.assertContains(response, 'id="passkey-register-button"')
+        self.assertContains(response, 'id="otp_webauthn_config"')

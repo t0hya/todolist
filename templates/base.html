@@ -17,6 +17,7 @@
       {% if user.is_authenticated %}
         <div class="site-header__user">
           <span class="site-header__username">ログイン中: {{ user.username }}</span>
+          <a href="{% url 'accounts:passkey' %}" class="site-header__link">パスキー</a>
           <form method="post" action="{% url 'accounts:logout' %}" class="site-header__logout">
             {% csrf_token %}
             <button type="submit">ログアウト</button>

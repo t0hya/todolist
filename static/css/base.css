@@ -118,6 +118,16 @@ a:focus {
   color: var(--color-header-text);
 }
 
+.site-header__link {
+  color: var(--color-header-text);
+  text-decoration: underline;
+}
+
+.site-header__link:hover,
+.site-header__link:focus {
+  text-decoration: none;
+}
+
 .site-header__logout {
   margin: 0;
 }

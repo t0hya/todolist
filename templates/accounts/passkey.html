@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+{% load otp_webauthn %}
+
+{% block title %}パスキー | tasklite{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/accounts.css' %}">
+{% endblock %}
+
+{% block content %}
+  <h1>パスキー</h1>
+
+  <p class="passkey-intro">
+    パスキーを登録すると、次回以降は端末の生体認証（指紋・顔認証）や
+    PIN でログインできます。
+  </p>
+
+  {# id はライブラリ JS が参照する固定値。表示文言だけ日本語にする #}
+  <template id="passkey-registration-available-template">
+    <button type="button" id="passkey-register-button" class="passkey-register-button">
+      パスキーを登録
+    </button>
+    <div id="passkey-register-status-message" class="passkey-status"></div>
+  </template>
+  <template id="passkey-registration-unavailable-template">
+    <p class="passkey-unavailable">お使いのブラウザはパスキーに対応していません。</p>
+  </template>
+  <span id="passkey-registration-placeholder"></span>
+
+  <section class="passkey-list">
+    <h2>登録済みのパスキー</h2>
+    {% if credentials %}
+      <ul>
+        {% for credential in credentials %}
+          <li class="passkey-list__item">
+            <span class="passkey-list__name">
+              {{ credential.name|default:"名称未設定のパスキー" }}
+            </span>
+            <span class="passkey-list__date">
+              登録日: {{ credential.created_at|date:"Y/m/d H:i" }}
+            </span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="passkey-list__empty">まだパスキーは登録されていません。</p>
+    {% endif %}
+  </section>
+{% endblock %}
+
+{% block extra_js %}
+  {# ceremony 本体（challenge 取得・credentials.create・送信）はこの中の同梱 JS が担当 #}
+  {% render_otp_webauthn_register_scripts %}
+{% endblock %}
